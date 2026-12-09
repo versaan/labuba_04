@@ -3,10 +3,12 @@ from algolab.errors import InvalidInputTypeError
 
 def _validate_values(values: list[int]) -> None:
     if not isinstance(values, list):
-        raise InvalidInputTypeError("Для сортировки нужен список.")
-    for value in values:
+        raise InvalidInputTypeError(f"Для сортировки нужен список. Получен тип {type(values).__name__}.")
+    for index, value in enumerate(values):
         if type(value) is not int:
-            raise InvalidInputTypeError("Все элементы списка должны быть целыми числами.")
+            raise InvalidInputTypeError(
+                f"Элемент с индексом {index} должен быть целым числом. Получен тип {type(value).__name__}."
+            )
 
 
 def insertion_sort(values: list[int]) -> list[int]:

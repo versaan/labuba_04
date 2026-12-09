@@ -42,12 +42,12 @@ def test_many_duplicates() -> None:
 
 
 def test_unknown_kind() -> None:
-    with pytest.raises(DatasetError):
+    with pytest.raises(DatasetError, match="Неизвестный вид 'unknown'"):
         generate_dataset("unknown", 5)
 
 
 def test_negative_size() -> None:
-    with pytest.raises(DatasetError):
+    with pytest.raises(DatasetError, match="Размер -1 меньше нуля"):
         generate_dataset("random", -1)
 
 

@@ -13,7 +13,7 @@ def test_gcd_after_invalid_input(monkeypatch: pytest.MonkeyPatch, capsys: pytest
     menu.main()
     output = capsys.readouterr().out
     assert "Введите номер от 0 до 5" in output
-    assert "Введите целые числа" in output
+    assert "Введите целое число. Получено 'x'." in output
     assert "нужны ровно два числа" in output
     assert "НОД (цикл): 6" in output
     assert "НОД (рекурсия): 6" in output
@@ -42,11 +42,11 @@ def test_queue_submenu_and_return(monkeypatch: pytest.MonkeyPatch, capsys: pytes
 
 def test_menu_shows_package_error(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     def invalid_benchmark() -> None:
-        raise BenchmarkConfigError("Для замера нужно хотя бы пять повторов.")
+        raise BenchmarkConfigError("Задано 3.")
 
     monkeypatch.setattr(menu, "benchmark_menu", invalid_benchmark)
     monkeypatch.setattr(sys, "stdin", StringIO("5\n1\n10 15\n0\n"))
     menu.main()
     output = capsys.readouterr().out
-    assert "Для замера нужно хотя бы пять повторов." in output
+    assert "Для замера нужно хотя бы пять повторов. Задано 3." in output
     assert "НОД (цикл): 5" in output

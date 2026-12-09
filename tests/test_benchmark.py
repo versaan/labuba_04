@@ -60,7 +60,7 @@ def test_benchmark_csv(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_too_few_repeats(tmp_path: Path) -> None:
-    with pytest.raises(BenchmarkConfigError):
+    with pytest.raises(BenchmarkConfigError, match="Задано 4"):
         benchmark.run_benchmark(tmp_path / "benchmark.csv", sizes=(1,), repeats=4)
 
 

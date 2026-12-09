@@ -9,9 +9,9 @@ DATASET_KINDS = ("random", "sorted", "reverse", "nearly_sorted", "duplicates")
 def generate_dataset(kind: str, size: int, seed: int | None = None) -> list[int]:
     """Составить список заданного вида. Параметр seed задаёт начальное состояние генератора."""
     if type(size) is not int:
-        raise InvalidInputTypeError("Размер должен быть целым числом.")
+        raise InvalidInputTypeError(f"Размер должен быть целым числом. Получен тип {type(size).__name__}.")
     if size < 0:
-        raise DatasetError("Размер не может быть отрицательным.")
+        raise DatasetError(f"Размер {size} меньше нуля.")
 
     rng = Random(seed)
     if kind == "random":
@@ -30,4 +30,4 @@ def generate_dataset(kind: str, size: int, seed: int | None = None) -> list[int]
         return values
     if kind == "duplicates":
         return [rng.randint(-2, 2) for _ in range(size)]
-    raise DatasetError(f"Неизвестный вид набора: {kind}")
+    raise DatasetError(f"Неизвестный вид {kind!r}. Доступны {', '.join(DATASET_KINDS)}.")

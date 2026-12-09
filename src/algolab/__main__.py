@@ -3,6 +3,7 @@ from pathlib import Path
 from algolab.benchmark import QUICK_SIZES
 from algolab.benchmark import run_benchmark
 from algolab.errors import AlgoLabError
+from algolab.errors import InvalidIntegerError
 from algolab.gcd import gcd_iterative
 from algolab.gcd import gcd_recursive
 from algolab.priority_queue import PriorityQueue
@@ -25,9 +26,16 @@ QUEUE_MENU = """
 0 — Вернуться в главное меню"""
 
 
+def parse_integer(text: str) -> int:
+    try:
+        return int(text)
+    except ValueError as error:
+        raise InvalidIntegerError(f"Получено {text!r}.") from error
+
+
 def read_numbers() -> list[int]:
     """Прочитать строку целых чисел. Пустая строка даёт пустой список."""
-    return [int(part) for part in input("Числа через пробел: ").split()]
+    return [parse_integer(part) for part in input("Числа через пробел: ").split()]
 
 
 def queue_menu() -> None:
@@ -46,7 +54,7 @@ def queue_menu() -> None:
                 queue = PriorityQueue()
             if choice == "1":
                 value = input("Значение: ")
-                priority = int(input("Приоритет (целое число): "))
+                priority = parse_integer(input("Приоритет (целое число): "))
                 queue.push(value, priority)
             elif choice == "2":
                 print("Извлечено:", queue.pop())
@@ -56,8 +64,6 @@ def queue_menu() -> None:
                 print("Длина:", len(queue))
         except AlgoLabError as error:
             print(error)
-        except ValueError:
-            print("Приоритет должен быть целым числом.")
         except NotImplementedError:
             print("Эта операция очереди ещё не реализована.")
 
@@ -101,8 +107,6 @@ def main() -> None:
                 print("Введите номер от 0 до 5.")
         except AlgoLabError as error:
             print(error)
-        except ValueError:
-            print("Введите целые числа через пробел.")
         except NotImplementedError:
             print("Сортировка ещё не реализована. Для замера нужны обе сортировки.")
         except RecursionError:

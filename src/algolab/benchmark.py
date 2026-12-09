@@ -34,9 +34,9 @@ def run_benchmark(
 ) -> Path:
     """Сравнить обе сортировки и записать в CSV медиану времени в секундах."""
     if type(repeats) is not int:
-        raise InvalidInputTypeError("Число повторов должно быть целым.")
+        raise InvalidInputTypeError(f"Число повторов должно быть целым. Получен тип {type(repeats).__name__}.")
     if repeats < 5:
-        raise BenchmarkConfigError("Для замера нужно хотя бы пять повторов.")
+        raise BenchmarkConfigError(f"Задано {repeats}.")
 
     algorithms = {"insertion_sort": insertion_sort, "heap_sort": heap_sort}
     rows: list[tuple[str, str, int, float]] = []

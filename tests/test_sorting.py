@@ -32,3 +32,8 @@ def test_sort(sort: Callable[[list[int]], list[int]], values: list[int], expecte
 def test_wrong_type(sort: Callable[[list[int]], list[int]], values: object) -> None:
     with pytest.raises(InvalidInputTypeError):
         sort(values)  # type: ignore[arg-type]
+
+
+def test_error_points_to_invalid_element() -> None:
+    with pytest.raises(InvalidInputTypeError, match="Элемент с индексом 1 должен быть целым числом. Получен тип str"):
+        insertion_sort([10, "x"])  # type: ignore[list-item]

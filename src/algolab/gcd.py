@@ -2,8 +2,11 @@ from algolab.errors import InvalidInputTypeError
 
 
 def _absolute_pair(a: int, b: int) -> tuple[int, int]:
-    if type(a) is not int or type(b) is not int:
-        raise InvalidInputTypeError("Для НОД нужны два целых числа.")
+    for name, value in (("a", a), ("b", b)):
+        if type(value) is not int:
+            raise InvalidInputTypeError(
+                f"Аргумент {name} должен быть целым числом. Получен тип {type(value).__name__}."
+            )
     return abs(a), abs(b)
 
 
