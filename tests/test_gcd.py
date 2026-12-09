@@ -2,6 +2,7 @@ from collections.abc import Callable
 
 import pytest
 
+from algolab.errors import InvalidInputTypeError
 from algolab.gcd import gcd_iterative
 from algolab.gcd import gcd_recursive
 
@@ -18,5 +19,5 @@ def test_gcd(gcd: Callable[[int, int], int], a: int, b: int, expected: int) -> N
 @pytest.mark.parametrize("gcd", [gcd_iterative, gcd_recursive])
 @pytest.mark.parametrize(("a", "b"), [("12", 6), (5, 2.5), (True, 1), (0, None)])
 def test_wrong_type(gcd: Callable[[int, int], int], a: object, b: object) -> None:
-    with pytest.raises(TypeError):
+    with pytest.raises(InvalidInputTypeError):
         gcd(a, b)  # type: ignore[arg-type]

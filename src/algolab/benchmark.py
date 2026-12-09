@@ -7,6 +7,8 @@ from time import perf_counter
 
 from algolab.datasets import DATASET_KINDS
 from algolab.datasets import generate_dataset
+from algolab.errors import BenchmarkConfigError
+from algolab.errors import InvalidInputTypeError
 from algolab.sorting import heap_sort
 from algolab.sorting import insertion_sort
 
@@ -31,8 +33,10 @@ def run_benchmark(
     seed: int = 42,
 ) -> Path:
     """Сравнить обе сортировки и записать в CSV медиану времени в секундах."""
+    if type(repeats) is not int:
+        raise InvalidInputTypeError("Число повторов должно быть целым.")
     if repeats < 5:
-        raise ValueError("Для замера нужно хотя бы пять повторов.")
+        raise BenchmarkConfigError("Для замера нужно хотя бы пять повторов.")
 
     algorithms = {"insertion_sort": insertion_sort, "heap_sort": heap_sort}
     rows: list[tuple[str, str, int, float]] = []

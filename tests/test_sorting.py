@@ -2,6 +2,7 @@ from collections.abc import Callable
 
 import pytest
 
+from algolab.errors import InvalidInputTypeError
 from algolab.sorting import heap_sort
 from algolab.sorting import insertion_sort
 
@@ -29,5 +30,5 @@ def test_sort(sort: Callable[[list[int]], list[int]], values: list[int], expecte
 @pytest.mark.parametrize("sort", [insertion_sort, heap_sort])
 @pytest.mark.parametrize("values", [(1, 2), "123", [1, "2"], [1.5], [True]])
 def test_wrong_type(sort: Callable[[list[int]], list[int]], values: object) -> None:
-    with pytest.raises(TypeError):
+    with pytest.raises(InvalidInputTypeError):
         sort(values)  # type: ignore[arg-type]

@@ -2,6 +2,8 @@ import pytest
 
 from algolab.datasets import DATASET_KINDS
 from algolab.datasets import generate_dataset
+from algolab.errors import DatasetError
+from algolab.errors import InvalidInputTypeError
 
 
 @pytest.mark.parametrize("kind", DATASET_KINDS)
@@ -40,15 +42,15 @@ def test_many_duplicates() -> None:
 
 
 def test_unknown_kind() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(DatasetError):
         generate_dataset("unknown", 5)
 
 
 def test_negative_size() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(DatasetError):
         generate_dataset("random", -1)
 
 
 def test_non_integer_size() -> None:
-    with pytest.raises(TypeError):
+    with pytest.raises(InvalidInputTypeError):
         generate_dataset("random", 1.5)  # type: ignore[arg-type]

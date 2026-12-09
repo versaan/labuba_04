@@ -1,3 +1,7 @@
+from algolab.errors import EmptyQueueError
+from algolab.errors import InvalidInputTypeError
+
+
 class PriorityQueue[T]:
     """Меньшее число означает более высокий приоритет. При равенстве важен порядок добавления."""
 
@@ -8,16 +12,22 @@ class PriorityQueue[T]:
 
     def push(self, value: T, priority: int) -> None:
         """Добавить значение с указанным приоритетом."""
+        if type(priority) is not int:
+            raise InvalidInputTypeError("Приоритет должен быть целым числом.")
         # TODO: здесь я напишу добавление.
         raise NotImplementedError
 
     def pop(self) -> T:
-        """Извлечь следующее значение. Для пустой очереди вызвать IndexError."""
+        """Извлечь следующее значение. Для пустой очереди вызвать EmptyQueueError."""
+        if not self:
+            raise EmptyQueueError("Очередь пуста.")
         # TODO: здесь я напишу извлечение.
         raise NotImplementedError
 
     def peek(self) -> T:
-        """Показать следующее значение. Для пустой очереди вызвать IndexError."""
+        """Показать следующее значение. Для пустой очереди вызвать EmptyQueueError."""
+        if not self:
+            raise EmptyQueueError("Очередь пуста.")
         # TODO: здесь я напишу просмотр без удаления.
         raise NotImplementedError
 

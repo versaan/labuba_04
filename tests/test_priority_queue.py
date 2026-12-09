@@ -1,5 +1,6 @@
 import pytest
 
+from algolab.errors import EmptyQueueError
 from algolab.priority_queue import PriorityQueue
 
 
@@ -50,11 +51,11 @@ def test_length_and_bool() -> None:
 
 def test_empty_pop() -> None:
     queue = PriorityQueue[int]()
-    with pytest.raises(IndexError):
+    with pytest.raises(EmptyQueueError):
         queue.pop()
 
 
 def test_empty_peek() -> None:
     queue = PriorityQueue[int]()
-    with pytest.raises(IndexError):
+    with pytest.raises(EmptyQueueError):
         queue.peek()

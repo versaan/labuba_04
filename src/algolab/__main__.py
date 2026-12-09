@@ -2,6 +2,7 @@ from pathlib import Path
 
 from algolab.benchmark import QUICK_SIZES
 from algolab.benchmark import run_benchmark
+from algolab.errors import AlgoLabError
 from algolab.gcd import gcd_iterative
 from algolab.gcd import gcd_recursive
 from algolab.priority_queue import PriorityQueue
@@ -53,10 +54,10 @@ def queue_menu() -> None:
                 print("Следующее значение:", queue.peek())
             else:
                 print("Длина:", len(queue))
+        except AlgoLabError as error:
+            print(error)
         except ValueError:
             print("Приоритет должен быть целым числом.")
-        except IndexError:
-            print("Очередь пуста.")
         except NotImplementedError:
             print("Эта операция очереди ещё не реализована.")
 
@@ -98,6 +99,8 @@ def main() -> None:
                 benchmark_menu()
             else:
                 print("Введите номер от 0 до 5.")
+        except AlgoLabError as error:
+            print(error)
         except ValueError:
             print("Введите целые числа через пробел.")
         except NotImplementedError:

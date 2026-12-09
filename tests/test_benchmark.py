@@ -6,6 +6,8 @@ import pytest
 
 from algolab import benchmark
 from algolab.datasets import DATASET_KINDS
+from algolab.errors import BenchmarkConfigError
+from algolab.errors import InvalidInputTypeError
 
 
 def test_median_and_input_copies(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -58,7 +60,7 @@ def test_benchmark_csv(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_too_few_repeats(tmp_path: Path) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(BenchmarkConfigError):
         benchmark.run_benchmark(tmp_path / "benchmark.csv", sizes=(1,), repeats=4)
 
 
@@ -72,3 +74,8 @@ def test_unfinished_sort_preserves_csv(tmp_path: Path, monkeypatch: pytest.Monke
     with pytest.raises(NotImplementedError):
         benchmark.run_benchmark(output, sizes=(1,))
     assert output.read_text(encoding="utf-8") == "Предыдущий замер\n"
+
+
+def test_non_integer_repeats(tmp_path: Path) -> None:
+    with pytest.raises(InvalidInputTypeError):
+        benchmark.run_benchmark(tmp_path / "benchmark.csv", repeats=5.5)  # type: ignore[arg-type]
