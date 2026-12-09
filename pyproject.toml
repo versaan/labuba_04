@@ -1,0 +1,47 @@
+[project]
+name = "labuba_04"
+version = "0.1.0"
+description = "Алгоритмический мини-пакет для лабораторной работы № 4"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+
+[tool.poetry]
+packages = [{ include = "algolab", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.5.0"
+black = "25.11.0"
+ruff = "0.14.7"
+mypy = "^1.19.0"
+pytest = "^8.3.5"
+
+[build-system]
+requires = ["poetry-core>=2.0,<3.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 120
+target-version = ["py313"]
+
+[tool.ruff]
+fix = false
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 120
+
+[tool.ruff.lint.isort]
+case-sensitive = true
+force-single-line = true
+lines-between-types = 1
+no-sections = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
